@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>for you ♡</title>
+  <meta name="description" content="a little cute website made with love for your birthday." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,200;0,300;0,400;1,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- floating hearts background -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- music control -->
+  <button class="music-toggle" id="musicToggle" aria-label="putar / hentikan musik">
+    <span class="note">♪</span>
+  </button>
+
+  <div class="app" id="app">
+
+    <!-- ============ 1. INTRO ============ -->
+    <section class="screen" data-screen="intro">
+      <div class="screen-inner">
+        <p class="hi-text">Hi</p>
+        <div class="cat-wrap big" data-cat="normal"></div>
+        <h1 class="title">alooo baimm 👋🏻<br />ada sesuatu yang pengen aku kasii buat kamuu</h1>
+        <button class="btn solid" data-go="announce">tap disinii &lt;3</button>
+      </div>
+    </section>
+
+    <!-- ============ 2. PASSWORD ============ -->
+    <section class="screen active" data-screen="gate">
+      <div class="screen-inner">
+        <div class="cat-wrap small" data-cat="curious"></div>
+        <h2 class="title sm">Hiii Baimm<br />Sebelum lanjut coba masukin dulu password-nya yaa,<br />aku yakin kamu pasti tahu hehe</h2>
+
+        <div class="pin-dots" id="pinDots">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button data-key="1">1</button>
+          <button data-key="2">2</button>
+          <button data-key="3">3</button>
+          <button data-key="4">4</button>
+          <button data-key="5">5</button>
+          <button data-key="6">6</button>
+          <button data-key="7">7</button>
+          <button data-key="8">8</button>
+          <button data-key="9">9</button>
+          <span class="spacer"></span>
+          <button data-key="0">0</button>
+          <button data-key="del" class="del">⌫</button>
+        </div>
+
+        <p class="clue">clue : your birthday</p>
+      </div>
+    </section>
+
+    <!-- ============ 3. ANNOUNCE ============ -->
+    <section class="screen" data-screen="announce">
+      <div class="screen-inner">
+        <div class="cat-wrap small sticker-card" data-cat="happy">
+          <span class="deco star a">✦</span>
+          <span class="deco star b">★</span>
+          <span class="deco star c">✦</span>
+        </div>
+        <h2 class="title">hari ini sangatt spesiall karena hari ini adalah hari ulang tahun kamuu🎂</h2>
+        <button class="btn solid" data-go="ready">open it &lt;3</button>
+      </div>
+    </section>
+
+    <!-- ============ 4. READY ============ -->
+    <section class="screen" data-screen="ready">
+      <div class="screen-inner">
+        <div class="cat-wrap small" data-cat="arms">
+          <span class="deco hb a">💛</span>
+          <span class="deco hb b">💗</span>
+        </div>
+        <h2 class="title">sudah siap belommm?</h2>
+        <div class="btn-row">
+          <button class="btn solid" data-go="pic1">Udahh</button>
+          <button class="btn outline" id="nooBtn" data-go="angry">Nggak</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. ANGRY ============ -->
+    <section class="screen" data-screen="angry">
+      <div class="screen-inner">
+        <div class="cat-wrap small" data-cat="angry">
+          <span class="deco angry">💢</span>
+        </div>
+        <h2 class="title angry-text">
+          WAH PARAH, HADIAH DARI AKU DITOLAK MENTAH-MENTAH LHOYA!! </h2>
+        <button class="btn solid" data-go="ready">back</button>
+      </div>
+    </section>
+
+    <!-- ============ 6. LAST SCREEN ============ -->
+    <section class="screen" data-screen="pic1">
+      <div class="screen-inner">
+        <div class="photo-frame">
+          <span class="photo" style="background-image:url('foto1.png')"></span>
+        </div>
+        <h2 class="title sm">aku bikin ini khusus buat kamuuu diibaca pelan pelan yaaa semoga kamu sukaaa</h2>
+        <button class="btn solid" id="enterOcean">klik ini&lt;3</button>
+      </div>
+    </section>
+
+  </div><!-- /.app -->
+
+  <!-- ═══════════════════════════════════════════════
+       BLUE BIRTHDAY PAGE (hidden until triggered)
+       ═══════════════════════════════════════════════ -->
+  <div id="ocean-page" style="display:none;">
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <canvas id="petal-canvas"></canvas>
+
+    <audio id="audioPlayer" preload="auto"></audio>
+
+    <div id="ocean-content">
+      <div class="wrapper">
+
+        <section class="hero">
+          <p class="hero-eyebrow reveal">a birthday tide of blue</p>
+          <h1 class="hero-title reveal">Happy Birthday<br>To <em> You</em></h1>
+          <p class="hero-sub reveal">Happy Birthday, Baim 🤍<br><br>Di antara begitu banyak hari dalam satu tahun, hari ini terasa paling spesial — karena tepat tanggal 28 Juni, kamu hadir di dunia ini.<br><br>Mungkin ini cuma satu hari biasa buat banyak orang. Tapi buat orang-orang yang mengenalmu, hari ini adalah pengingat bahwa dunia pernah menghadirkan sosok yang sederhana, baik, dan tanpa sadar selalu membuat orang lain tertawa.<br><br>Jadi… selamat bertambah usia yaa, baimm ✨</p>
+          <div class="scroll-indicator reveal">
+            <span>scroll</span>
+            <div class="scroll-line"></div>
+          </div>
+        </section>
+
+        <div class="divider reveal"><span class="divider-icon">✦</span></div>
+
+        <section class="section">
+          <div class="reveal">
+            <span class="eyebrow">the little things, the big things</span>
+            <h2 class="section-title">Things I Appreciate<br>About You</h2>
+          </div>
+          <div class="grid-container">
+            <div class="card reveal">
+              <span class="card-icon">🤍</span>
+              <div class="card-title">Kebaikan yang Selalu Kamu Bawa</div>
+              <div class="card-desc">Kamu mungkin menganggap perhatian-perhatian kecil yang kamu lakukan itu hal biasa.
+
+Tapi menurutku justru hal-hal sederhana itu yang bikin orang merasa dihargai — caramu mengingatkan buat hati-hati, nanya kabar akuuu, mendengarkan ceritaku, ngertiin, dan nggak menghakimi pilihanku.
+
+Jangan pernah berubahh sampaii kapann punn yaaaa 🤍</div>
+            </div>
+            <div class="card reveal">
+              <span class="card-icon">✨</span>
+              <div class="card-title">Hal-Hal yang Membuatmu Berbeda</div>
+              <div class="card-desc">Kamu selalu punya cara buat bikin aku ketawa — caramu bercanda, ngobrol hal-hal receh, topik random yang tiba-tiba kita bahas, sampai obrolan sederhana yang nggak kerasa jadi panjang.
+
+Hal-hal kecil itu mungkin biasa buat kamu, tapi justru itu yang bikin aku menikmati setiap obrolan kita.
+
+Makasiii yaaa, karena tanpa sadar kamu sudah jadi salah satu bagian yang bikin hari-hariku terasa lebih menyenangkan 🤍</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section reveal">
+          <span class="eyebrow">your birthday blue</span>
+          <h2 class="section-title">A Blue Full of<br>Wishes For You</h2>
+          <div class="garden-box">
+            <div class="flowers-row">
+              <div class="flower-item" data-msg="🪐 — Jangan lupa istirahat yaaa kamu ngga harus selalu kuat setiap saatt">🪐</div>
+              <div class="flower-item" data-msg="🌍 — Semoga setiap langkah yang kamu pilih selalu membawa kamu ke hal-hal baikk">🌍</div>
+              <div class="flower-item" data-msg="🌕 — Aku mungkin ngga selalu bisa hadir di setiap harimu. Tapi semoga doa-doa baikku selalu sampai kepadamu.">🌕</div>
+              <div class="flower-item" data-msg="🪐 — Semoga semua mimpi dan cita cita kamu pelan-pelan terwujud">🪐</div>
+              <div class="flower-item" data-msg="🌟 — Tetep jadi Baim yang baik, tulus, lucu, dan selalu baikk sama orang lain yaaa">🌟</div>
+            </div>
+            <p id="garden-message">✦ tap a planet to reveal its secret message ✦</p>
+          </div>
+        </section>
+
+        <section class="section reveal">
+          <span class="eyebrow">a little soundtrack for you</span>
+          <h2 class="section-title">3 Lagu<br>Untukmu</h2>
+          <div class="playlist-box">
+            <div class="playlist-head">
+              <div class="playlist-cover">🎧</div>
+              <div class="playlist-meta">
+                <div class="pl-label">playlist</div>
+                <div class="pl-name">playlist for sarah</div>
+                <div class="pl-sub">3 lagu · dipilih dengan sepenuh hati 🤍</div>
+              </div>
+            </div>
+            <div class="track-list" id="trackList"></div>
+          </div>
+        </section>
+
+        <section class="section reveal">
+          <span class="eyebrow">our story, written</span>
+          <h2 class="section-title">A Letter For You</h2>
+          <div class="letter-display-box">
+            <p class="letter-paragraph">Happy Birthday baim</p>
+            <p class="letter-paragraph">cieee udaa 16 taunn ajaa, udaa ga seumuran lagi dongg hehe</p>
+            <p class="letter-paragraph">Kalau boleh jujur, aku cukup lama mikirin harus mulai surat ini dari mana. Rasanya ada banyak hal yang ingin aku sampaikan, tapi semuanya tetap terasa kurang kalau cuma ditulis lewat kata-kata.</p>
+            <p class="letter-paragraph">Kalau diingat-ingat lagi, lucu juga ya. Kita sebenarnya sudah saling kenal dari waktu SD. Dulu aku ngga pernah kepikiran kalau suatu hari nanti kita bisa ngobrol sesering sekarang. Waktu berjalan dengan caranya sendiri, dan ternyata mempertemukan kita lagi dengan cerita yang berbeda.</p>
+            <p class="letter-paragraph">Selama kita mulai dekat, aku jadi sadar kalau hal-hal kecil ternyata bisa terasa begitu berarti. Obrolan sederhana, candaan yang kadang ngga jelas arahnya, sampai perhatian-perhatian kecil yang kamu kasih. Tapi justru hal-hal itu yang sering bikin hariku terasa lebih ringan dan lebih menyenangkan.</p>
+            <p class="letter-paragraph">Aku juga benar-benar kagum sama caramu menjalani hari. Mungkin ngga setiap harinya mudah, mungkin ada banyak hal yang kamu simpan sendiri. Tapi sejauh yang aku lihat, kamu tetap memilih untuk terus melangkah. Dan menurutku, itu adalah sesuatu yang patut dibanggakan.</p>
+            <p class="letter-paragraph">Di usia yang baru ini, aku berharap semoga kamu selalu diberi kesehatan, dikelilingi orang-orang yang baik, dimudahkan mengejar semua mimpi yang kamu inginkan, dan semoga setiap doa baik yang dipanjatkan untukmu bisa menemukan jalannya.</p>
+            <p class="letter-paragraph">Kalau suatu hari nanti semuanya terasa berat, jangan lupa untuk beristirahat. Jangan lupa cerita ke aku. Kamu ngga harus selalu terlihat kuat setiap saat, ngga apa-apa capek, ngga apa-apa berhenti sebentar. Yang penting, jangan pernah berhenti percaya sama dirimu sendiri.</p>
+            <p class="letter-paragraph">Dan terakhir... maaf ya kalau selama ini aku belum benar-benar mengenal kamu seutuhnya. Mungkin masih banyak hal yang belum aku tahu tentang kamu, tentang cerita-ceritamu, tentang hal-hal yang kamu suka, atau bahkan sisi dirimu yang belum pernah kamu tunjukkan.</p>
+            <p class="letter-paragraph">Karena kita juga baru mulai dekat, semua yang aku tulis di surat ini hanyalah tentang apa yang sudah aku lihat, rasakan, dan kenal dari kamu selama ini. Tapi dari semua hal kecil itu, aku sudah bisa melihat kalau kamu adalah seseorang yang baik dan menyenangkan untuk dikenal.</p>
+            <p class="letter-paragraph">Terima kasih ya, karena tanpa sadar kamu sudah menjadi salah satu bagian yang membuat hari-hariku terasa lebih berwarna.</p>
+            <p class="letter-paragraph">Sekali lagi, selamat bertambah usia baimmm, semoga tahun ini membawa lebih banyak kebahagiaan, kesehatan, tawa, dan orang-orang baik di sekelilingmu. Tetap jadi baim yang aku kenal, baikk, lucuu, humoriss. 🤍</p>
+          </div>
+        </section>
+
+        <section class="section reveal">
+          <div class="closing-letter">
+            <h2 class="closing-title">I'm Glad<br>I Met You</h2>
+            <p class="closing-body">Kalau nanti suatu hari kita sama-sama sibuk, semoga kamu tetap ingat kalau pernah ada seseorang yang benar-benar senang bisa mengenalmu.
+
+Terima kasih untuk semua cerita, candaan, perhatian, dan hal-hal kecil yang pernah kita lewati. Buatku, itu semua adalah kenangan yang akan selalu aku ingattt.
+
+Aku juga berharap, siapa pun yang nanti ada di sekelilingmu, mereka bisa menghargai kamu sama seperti kamu menghargai orang lain.
+
+Happy Sweet 16, Baim 🤍
+
+Semoga langkahmu selalu dipenuhi hal-hal baik, dan semoga kita masih punya banyak cerita untuk ditertawakan di kemudian hari.
+
+semogaa kmuu sukaa yaa pesann yg akuu bikinn buatt kmuu, hehehehe ✨</p>
+            <div class="closing-sig">— Made with love, just for you 🤍</div>
+            <div class="closing-stars">✦ ✦ ✦</div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="site-footer">made with love, just for you</footer>
+    </div>
+
+  </div><!-- /#ocean-page (blue) -->
+
+  <audio id="bgm" loop preload="auto">
+    <source src="iris.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
